@@ -1,6 +1,7 @@
 export type ConsoleStatus = "available" | "occupied";
 export type PlayMode = "standard" | "fourPlayer";
 export type SnackCategory = "beverages" | "chips" | "snacks";
+export type DeviceType = "playstation" | "pc";
 
 export interface SnackItem {
   id: string;
@@ -10,7 +11,16 @@ export interface SnackItem {
   unitPriceSyp: number;
 }
 
+export interface CheckoutSnackItem {
+  name: string;
+  quantity: number;
+  unitPriceSyp: number;
+  totalSyp: number;
+}
+
 export interface CheckoutSummary {
+  deviceType: DeviceType;
+  deviceName: string;
   consoleId: number;
   mode: PlayMode;
   endedAt: number;
@@ -18,6 +28,8 @@ export interface CheckoutSummary {
   gamingCostSyp: number;
   consumablesCostSyp: number;
   totalSyp: number;
+  snacks: CheckoutSnackItem[];
+  deviceCount?: number;
 }
 
 export interface ConsoleSession {
@@ -25,6 +37,15 @@ export interface ConsoleSession {
   name: string;
   status: ConsoleStatus;
   mode: PlayMode;
+  sessionStartAt: number | null;
+  snacks: SnackItem[];
+  lastCheckout: CheckoutSummary | null;
+}
+
+export interface PcSession {
+  id: number;
+  name: string;
+  status: ConsoleStatus;
   sessionStartAt: number | null;
   snacks: SnackItem[];
   lastCheckout: CheckoutSummary | null;

@@ -1,9 +1,10 @@
-import type { CheckoutSummary, ConsoleSession } from "../types/console";
+import type { CheckoutSummary, ConsoleSession, PcSession } from "../types/console";
 
 const STORAGE_KEY = "gaming-lounge-state-v1";
 
 export interface PersistedState {
   consoles: ConsoleSession[];
+  pcs: PcSession[];
   checkoutHistory: CheckoutSummary[];
 }
 
@@ -19,7 +20,14 @@ export const loadState = (): PersistedState | null => {
       return null;
     }
 
-    return parsed;
+    return {
+      consoles: parsed.consoles,
+      pcs: Array.isArray(parsed.pcs) ? parsed.pcs : [],
+      checkoutHistory: parsed.checkoutHistory.map((invoice) => ({
+        ...invoice,
+        snacks: Array.isArray(invoice.snacks) ? invoice.snacks : [],
+      })),
+    };
   } catch {
     return null;
   }
